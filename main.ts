@@ -84,7 +84,8 @@ function solve(src: Uint8Array, end: number, dst: Uint8Array, value: Uint8Array)
   return o;
 }
 
-const name = readdirSync(inputDir).find((f) => f.endsWith('.in'))!;
+const name = readdirSync(inputDir).find((f) => f.endsWith('.in'));
+if (name === undefined) throw new Error(`no .in file in ${inputDir}`);
 let src = readFileSync(inputDir + '/' + name);
 if (src.length > 0 && src[src.length - 1] !== 10) src = Buffer.concat([src, Buffer.from('\n')]);
 // Every line has at least its LF and gets at most 11 bytes ("CC INVALID\n"), so this always fits.
